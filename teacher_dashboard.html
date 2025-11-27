@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Greater Academy Teacher's Dashboard</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.1&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 20px;
+    color: #fff;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3em; /* Larger text */
+    font-weight: bold;
+    color: black; /* Black text */
+    margin-bottom: 10px;
+  }
+  #welcome {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: black; /* Make welcome text black for consistency */
+  }
+  .buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #006400;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background-color: #004d00;
+  }
+  #gradeContainer {
+    max-width: 1000px;
+    margin: 0 auto 30px;
+  }
+  #subjectContainer {
+    max-width: 1000px;
+    margin: 0 auto 30px;
+  }
+  /* Style list items without white background, with semi-transparent background for readability */
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 6px;
+  }
+  .upload-btn {
+    background-color: #007bff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: #fff;
+  }
+  .upload-btn:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<h1>Grather Academy Teacher's Dashboard</h1>
+<p id="welcome"></p>
+
+<div class="buttons">
+  <button class="btn" onclick="showGrades('primary')">Primary</button>
+  <button class="btn" onclick="showGrades('junior')">Junior</button>
+</div>
+
+<div id="gradeContainer"></div>
+<div id="subjectContainer"></div>
+
+<script>
+  // Display welcome message with name from URL
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name') || 'Teacher';
+  document.getElementById('welcome').innerText = 'Welcome, ' + name + '!';
+
+  const gradeContainer = document.getElementById('gradeContainer');
+  const subjectContainer = document.getElementById('subjectContainer');
+
+  function showGrades(area) {
+    // Clear previous content
+    gradeContainer.innerHTML = '';
+    subjectContainer.innerHTML = '';
+
+    let grades = [];
+    if (area === 'primary') {
+      grades = ['Grade 4', 'Grade 5', 'Grade 6'];
+    } else if (area === 'junior') {
+      grades = ['Grade 7', 'Grade 8', 'Grade 9'];
+    }
+
+    const ul = document.createElement('ul');
+
+    grades.forEach(grade => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.innerText = grade;
+      btn.className = 'btn';
+      btn.style.width = '150px';
+      btn.onclick = () => showSubjects(area, grade);
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+
+    gradeContainer.appendChild(ul);
+  }
+
+  function showSubjects(area, grade) {
+    // Clear previous subjects
+    subjectContainer.innerHTML = '';
+
+    // Define subjects for primary and junior
+    const subjects = {
+      primary: [
+        'English',
+        'Kiswahili',
+        'Mathematics',
+        'Religious Education',
+        'Agriculture and Nutrition',
+        'Social Studies',
+        'Creative Arts',
+        'Science and Technology'
+      ],
+      junior: [
+        'English',
+        'Kiswahili / Kenya Sign Language (KSL)',
+        'Mathematics',
+        'Religious Education',
+        'Social Studies',
+        'Integrated Science',
+        'Pre-Technical',
+        'Agriculture and Nutrition',
+        'Creative Arts and Sports'
+      ]
+    };
+
+    const selectedSubjects = subjects[area];
+
+    const ul = document.createElement('ul');
+
+    selectedSubjects.forEach(sub => {
+      const li = document.createElement('li');
+
+      const span = document.createElement('span');
+      span.innerText = sub;
+
+      const uploadBtn = document.createElement('button');
+      uploadBtn.innerText = 'Upload Assignment';
+      uploadBtn.className = 'upload-btn';
+      uploadBtn.onclick = () => handleUpload(area, grade, sub);
+
+      li.appendChild(span);
+      li.appendChild(uploadBtn);
+      ul.appendChild(li);
+    });
+    subjectContainer.appendChild(ul);
+  }
+
+  function handleUpload(area, grade, subject) {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = '*/*'; // Accept all file types
+    fileInput.onchange = () => {
+      const file = fileInput.files[0];
+      if (file) {
+        alert(`Selected file "${file.name}" for ${subject} (${area}, ${grade})`);
+        // Implement your upload logic here
+      }
+    };
+    fileInput.click();
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gather School Learner Dashboard</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.1&auto=format&fit=crop&w=1600&q=80'); /* Green playground background */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+  }
+
+  header {
+    background-color: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin: 10px 0 5px 0;
+    font-weight: bold;
+  }
+
+  .motto {
+    font-size: 1.2em;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  img.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+  }
+
+  #welcome {
+    font-size: 1.2em;
+    margin: 20px 0;
+    background-color: rgba(0,0,0,0.4);
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* Buttons styles */
+  .buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+  }
+
+  .btn {
+    background-color: #006400;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+  }
+
+  .btn:hover {
+    background-color: #004d00;
+  }
+
+  section {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 30px;
+  }
+
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+
+  a.download-link {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #ffc107;
+    color: #000;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-left: 10px;
+  }
+
+  a.download-link:hover {
+    background-color: #e0a800;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://via.placeholder.com/80" alt="Profile Picture" class="profile-pic"/>
+  <h1>GRATHER SCHOOL</h1>
+  <div class="motto">A Fountain of Hope</div>
+</header>
+
+<div id="welcome"></div>
+
+<!-- Buttons for Primary and Junior -->
+<div class="buttons">
+  <button class="btn" onclick="showGrades('primary')">Primary</button>
+  <button class="btn" onclick="showGrades('junior')">Junior</button>
+</div>
+
+<!-- Containers for grades and subjects -->
+<div id="gradeContainer" style="margin-top:20px;"></div>
+<div id="subjectContainer" style="margin-top:20px;"></div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name') || 'Learner';
+  document.getElementById('welcome').innerText = 'Welcome, ' + name + '!';
+
+  const gradeContainer = document.getElementById('gradeContainer');
+  const subjectContainer = document.getElementById('subjectContainer');
+
+  function showGrades(area) {
+    gradeContainer.innerHTML = '';
+    subjectContainer.innerHTML = '';
+
+    const grades = area === 'primary' ? ['Grade 4', 'Grade 5', 'Grade 6'] : ['Grade 7', 'Grade 8', 'Grade 9'];
+    const ul = document.createElement('ul');
+
+    grades.forEach(grade => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.innerText = grade;
+      btn.className = 'btn';
+      btn.style.width = '150px';
+      btn.onclick = () => showSubjects(area, grade);
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+
+    gradeContainer.appendChild(ul);
+  }
+
+  function showSubjects(area, grade) {
+    subjectContainer.innerHTML = '';
+
+    const subjects = {
+      primary: [
+        {name: 'English', file: 'subjects/english.pdf'},
+        {name: 'Kiswahili', file: 'subjects/kiswahili.pdf'},
+        {name: 'Mathematics', file: 'subjects/mathematics.pdf'},
+        {name: 'Religious Education', file: 'subjects/religious_education.pdf'},
+        {name: 'Agriculture and Nutrition', file: 'subjects/agriculture_nutrition.pdf'},
+        {name: 'Social Studies', file: 'subjects/social_studies.pdf'},
+        {name: 'Creative Arts', file: 'subjects/creative_arts.pdf'},
+        {name: 'Science and Technology', file: 'subjects/science_technology.pdf'}
+      ],
+      junior: [
+        {name: 'English', file: 'subjects/english_junior.pdf'},
+        {name: 'Kiswahili / Kenya Sign Language (KSL)', file: 'subjects/kiswahili_ksl.pdf'},
+        {name: 'Mathematics', file: 'subjects/mathematics_junior.pdf'},
+        {name: 'Religious Education', file: 'subjects/religious_education_junior.pdf'},
+        {name: 'Social Studies', file: 'subjects/social_studies_junior.pdf'},
+        {name: 'Integrated Science', file: 'subjects/integrated_science.pdf'},
+        {name: 'Pre-Technical', file: 'subjects/pre_technical.pdf'},
+        {name: 'Agriculture and Nutrition', file: 'subjects/agriculture_nutrition_junior.pdf'},
+        {name: 'Creative Arts and Sports', file: 'subjects/creative_arts_sports.pdf'}
+      ]
+    };
+
+    const ul = document.createElement('ul');
+    subjects[area].forEach(sub => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${sub.name}</span>
+        <a class="download-link" href="${sub.file}" download>Download</a>
+      `;
+      ul.appendChild(li);
+    });
+    subjectContainer.appendChild(ul);
+  }
+</script>
+
+</body>
+</html>

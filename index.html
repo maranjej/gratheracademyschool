@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grather Academy - School Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #008000; /* Green background */
+      margin: 0;
+      padding: 0;
+      color: #fff; /* White text for contrast */
+    }
+    header {
+      background-color: #006400; /* Darker green for header */
+      color: white;
+      padding: 1em;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    .motto {
+      font-style: italic;
+      font-size: 1.2em;
+      margin-top: 0.5em;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #006400;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1em;
+      font-weight: bold;
+      padding: 1em;
+      cursor: pointer;
+    }
+    nav a:hover {
+      background-color: #004d00;
+    }
+    /* Page title below menu */
+    .title {
+      text-align: center;
+      padding: 1em;
+      background-color: #006400; /* matching header for consistency */
+      color: white;
+      margin: 0;
+      font-size: 1.5em;
+    }
+    /* Container for content (forms and dashboard) */
+    #content {
+      padding: 2em;
+      max-width: 1000px;
+      margin: auto;
+    }
+    /* Registration/Login forms container */
+    .forms-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    /* Style for each form card */
+    .card {
+      background-color: white;
+      padding: 2em;
+      margin: 1em;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      color: black; /* Text color inside cards */
+    }
+    h2 {
+      text-align: center;
+      color: #336699;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 0.5em;
+      margin: 0.5em 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 0.7em;
+      background-color: #336699;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 1em;
+    }
+    button:hover {
+      background-color: #5588cc;
+    }
+    /* Dashboard style */
+    #dashboard {
+      display: none;
+      text-align: center;
+      margin-top: 2em;
+    }
+    #dashboard h2 {
+      color: #336699;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 style="margin:0;">GRATHER ACADEMY</h1>
+  <div class="motto">A FOUNDATION OF HOPE</div>
+</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('about')">About</a>
+  <a onclick="showPage('courses')">Courses</a>
+  <a onclick="showPage('contacts')">Contacts</a>
+  <a onclick="showPage('register')">Register</a>
+  <a onclick="showPage('login')">Login</a>
+</nav>
+
+<div class="title" id="page-title">Welcome to Grather Academy</div>
+  
+<!-- Main content area -->
+<div id="main-area">
+
+  <!-- Placeholder for other pages -->
+  <div id="page-content" style="margin-top:20px; display:none;">
+    <h2 id="page-heading"></h2>
+    <p>This is the <span id="page-name"></span> page content.</p>
+  </div>
+
+  <!-- Register forms (hidden by default) -->
+  <div class="forms-container" id="register-forms" style="display:none;">
+    <!-- Teacher Registration -->
+    <div class="card" id="teacher-register-section">
+      <h2>Teacher Registration</h2>
+      <input type="text" id="teacherName" placeholder="Name" />
+      <input type="text" id="teacherID" placeholder="ID Number" />
+      <input type="password" id="teacherPassword" placeholder="Password" />
+      <input type="password" id="teacherConfirmPassword" placeholder="Confirm Password" />
+      <button onclick="register('teacher')">Register</button>
+    </div>
+    <!-- Learner Registration -->
+    <div class="card" id="learner-register-section">
+      <h2>Learner Registration</h2>
+      <input type="text" id="learnerName" placeholder="Name" />
+      <input type="text" id="learnerAdmission" placeholder="Admission Number" />
+      <input type="password" id="learnerPassword" placeholder="Password" />
+      <input type="password" id="learnerConfirmPassword" placeholder="Confirm Password" />
+      <button onclick="register('learner')">Register</button>
+    </div>
+  </div>
+
+  <!-- Login forms (hidden by default) -->
+  <div class="forms-container" id="login-forms" style="display:none;">
+    <!-- Teacher Login -->
+    <div class="card" id="teacher-login-section">
+      <h2>Teacher Login</h2>
+      <input type="text" id="teacherLoginID" placeholder="ID Number" />
+      <input type="password" id="teacherLoginPassword" placeholder="Password" />
+      <button onclick="login('teacher')">Login</button>
+    </div>
+    <!-- Learner Login -->
+    <div class="card" id="learner-login-section">
+      <h2>Learner Login</h2>
+      <input type="text" id="learnerLoginID" placeholder="Admission Number" />
+      <input type="password" id="learnerLoginPassword" placeholder="Password" />
+      <button onclick="login('learner')">Login</button>
+    </div>
+  </div>
+
+  <!-- Dashboard (shown after login) -->
+  <div id="dashboard">
+    <!-- Content will be injected via JavaScript -->
+  </div>
+</div>
+
+<script>
+  // Function to switch pages based on menu clicks
+  function showPage(page) {
+    document.getElementById('page-title').innerText = '';
+    document.getElementById('main-area').style.display = 'block';
+    document.getElementById('page-content').style.display='none';
+    document.getElementById('dashboard').style.display='none';
+
+    // Hide all forms initially
+    document.getElementById('register-forms').style.display='none';
+    document.getElementById('login-forms').style.display='none';
+
+    if (page === 'home') {
+      document.getElementById('page-title').innerText = 'Welcome to Grather Academy';
+    } else if (page === 'about') {
+      document.getElementById('page-title').innerText = 'About Grather Academy';
+      showPageContent('About');
+    } else if (page === 'courses') {
+      document.getElementById('page-title').innerText = 'Courses Offered';
+      showPageContent('Courses');
+    } else if (page === 'contacts') {
+      document.getElementById('page-title').innerText = 'Contact Us';
+      showPageContent('Contacts');
+    } else if (page === 'register') {
+      document.getElementById('page-title').innerText = 'Register';
+      document.getElementById('register-forms').style.display='flex';
+    } else if (page === 'login') {
+      document.getElementById('page-title').innerText = 'Login';
+      document.getElementById('login-forms').style.display='flex';
+    }
+  }
+
+  function showPageContent(title) {
+    document.getElementById('page-content').style.display='block';
+    document.getElementById('page-heading').innerText=title;
+    document.getElementById('page-name').innerText=title;
+  }
+
+  // Registration function
+  function register(role) {
+    if (role === 'teacher') {
+      const name = document.getElementById('teacherName').value.trim();
+      const idNumber = document.getElementById('teacherID').value.trim();
+      const password = document.getElementById('teacherPassword').value.trim();
+      const confirmPassword = document.getElementById('teacherConfirmPassword').value.trim();
+
+      if (!name || !idNumber || !password || !confirmPassword) {
+        alert('Please fill all fields.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      const key = `teacher_${idNumber}`;
+      if (localStorage.getItem(key)) {
+        alert('Teacher ID already exists!');
+        return;
+      }
+
+      localStorage.setItem(key, JSON.stringify({ name, password }));
+      alert('Teacher registered successfully!');
+      // Clear inputs
+      document.getElementById('teacherName').value = '';
+      document.getElementById('teacherID').value = '';
+      document.getElementById('teacherPassword').value = '';
+      document.getElementById('teacherConfirmPassword').value = '';
+    } else if (role === 'learner') {
+      const name = document.getElementById('learnerName').value.trim();
+      const admissionNumber = document.getElementById('learnerAdmission').value.trim();
+      const password = document.getElementById('learnerPassword').value.trim();
+      const confirmPassword = document.getElementById('learnerConfirmPassword').value.trim();
+
+      if (!name || !admissionNumber || !password || !confirmPassword) {
+        alert('Please fill all fields.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      const key = `learner_${admissionNumber}`;
+      if (localStorage.getItem(key)) {
+        alert('Admission Number already exists!');
+        return;
+      }
+
+      localStorage.setItem(key, JSON.stringify({ name, password }));
+      alert('Learner registered successfully!');
+      // Clear inputs
+      document.getElementById('learnerName').value = '';
+      document.getElementById('learnerAdmission').value = '';
+      document.getElementById('learnerPassword').value = '';
+      document.getElementById('learnerConfirmPassword').value = '';
+    }
+  }
+
+  // Login function
+  function login(role) {
+    if (role === 'teacher') {
+      const idNumber = document.getElementById('teacherLoginID').value.trim();
+      const password = document.getElementById('teacherLoginPassword').value.trim();
+
+      const key = `teacher_${idNumber}`;
+      const userData = localStorage.getItem(key);
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.password === password) {
+          showDashboard(role, user.name);
+        } else {
+          alert('Incorrect password');
+        }
+      } else {
+        alert('Teacher ID not found');
+      }
+    } else if (role === 'learner') {
+      const admissionNumber = document.getElementById('learnerLoginID').value.trim();
+      const password = document.getElementById('learnerLoginPassword').value.trim();
+
+      const key = `learner_${admissionNumber}`;
+      const userData = localStorage.getItem(key);
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.password === password) {
+          showDashboard(role, user.name);
+        } else {
+          alert('Incorrect password');
+        }
+      } else {
+        alert('Learner Admission Number not found');
+      }
+    }
+  }
+
+  // Updated showDashboard function with redirection
+  function showDashboard(role, name) {
+    // Redirect to your dashboard pages
+    if (role === 'teacher') {
+      window.location.href = 'teacher_dashboard.html'; // replace with your actual teacher dashboard URL
+    } else if (role === 'learner') {
+      window.location.href = 'learner_dashboard.html'; // replace with your actual learner dashboard URL
+    }
+  }
+
+  function logout() {
+    location.reload();
+  }
+
+  // Initialize page
+  showPage('home');
+</script>
+
+</body>
+</html>
